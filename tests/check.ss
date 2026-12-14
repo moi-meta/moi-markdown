@@ -1,0 +1,8 @@
+(import (chezscheme) (moi-markdown))
+(assert (equal? (blocks "") '()))
+(assert (equal? (blocks "# Title\r\nHello\nworld\n\n- first\n* second")
+                '((heading "Title") (paragraph "Hello world") (item "first") (item "second"))))
+(assert (equal? (blocks "```scm\n# string\nx\n```") '((code "# string\nx"))))
+(assert (equal? (blocks "<script>") '((paragraph "<script>"))))
+(preview 'content "# Heading\n\n- Foo")
+(preview 'empty "")
