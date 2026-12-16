@@ -4,18 +4,31 @@ Parse headings, paragraphs, lists and fenced code for rich text previews.
 
 This preview has an experimental API. Pin its full prerelease version.
 
-Requires moi 0.34.0 or later in 0.x. Supports Windows x64, Android ARM64 and Android x86_64. Uses public moi libraries with no native plugins, permissions or external dependencies.
+This Scheme package uses public moi libraries. It adds no native plugin or permissions.
+
+**[0.1.0-preview.1](https://github.com/moi-meta/moi-markdown/releases/tag/v0.1.0-preview.1)** · [moi SDK](https://github.com/moi-meta/moi#installation) 0.34.0 or later in the 0.x series
+
+**Targets** Windows x64, Android ARM64 and Android x86-64
+
+## Use in a project
+
+Run from the directory containing `moi.json`.
 
 ```sh
 moi add moi-markdown@0.1.0-preview.1
 ```
 
 ```scheme
-(import (prefix (moi-markdown) md/))
-(md/blocks "# Notes\n\n- First idea")
+(import moi-markdown:markdown)
+
+(def note "# Notes\n\n- First idea")
+(assert (equal? (markdown/blocks note)
+                '((heading "Notes") (item "First idea"))))
 ```
 
-Use `blocks` to obtain ordered pairs in the form `(kind text)` for headings (levels 1–3), paragraphs, unordered items and backtick-fenced code. Render a short preview with `(md/preview :body text)`, or supply your own layout. Raw HTML is displayed as text. Inline formatting, interactive links, nested lists and full CommonMark compliance are outside this preview.
+Use `blocks` to obtain two-element lists in the form `(kind text)` for headings (levels 1–3), paragraphs, unordered items and backtick-fenced code. Render a short preview with `(markdown/preview :body note)`, or supply your own layout. Raw HTML is displayed as text. Inline formatting, interactive links, nested lists and full CommonMark compliance are outside this preview.
+
+See [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) for a working example.
 
 ## Development
 
