@@ -1,6 +1,6 @@
 (library (moi-markdown)
   (export blocks preview)
-  (import (chezscheme) (prefix (moi ui tree) u:))
+  (import (chezscheme) (prefix (moi view tree) u:))
   (define (prefix? line start)
     (and (>= (string-length line) (string-length start))
          (string=? start (substring line 0 (string-length start)))))

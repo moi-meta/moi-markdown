@@ -1,0 +1,19 @@
+(import
+  moi
+  moi/view
+  (open moi/test)
+  moi/test/screen
+  moi-markdown:markdown)
+
+(test "Preview headings and paragraphs"
+  (def page (screen/mount (markdown/preview :body "# Test\n\nBody") 300 180))
+  (expect (screen/text page 0) => "Test")
+  (expect (markdown/blocks "") => '())
+  (expect (markdown/blocks "- item") => '((item "item"))))
+
+(moi/log-line "PASS package probe")
+(defevent update [model event]
+  (on (tap x y)
+    => (+ 1 model))
+  (else => model))
+(moi/run 0 update (fn [model] (moi/clear #x202629)))
