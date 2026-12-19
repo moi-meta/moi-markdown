@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "libraries": {
+    "moi-markdown": {
+      "blocks": {
+        "summary": "Split Markdown into headings, paragraphs, list items and fenced code blocks.",
+        "returns": "A list of (kind text) pairs.",
+        "example": "(@ \"# Heading\")"
+      },
+      "preview": {
+        "summary": "Create a keyed column of styled labels from Markdown text.",
+        "returns": "A column element.",
+        "example": "(@ :preview notes)"
+      }
+    }
+  }
+}

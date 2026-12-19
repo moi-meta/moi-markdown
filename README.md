@@ -6,16 +6,18 @@ This preview has an experimental API. Pin its full prerelease version.
 
 This Scheme package uses public moi libraries. It adds no native plugin or permissions.
 
-**[0.1.0-preview.2](https://github.com/moi-meta/moi-markdown/releases/tag/v0.1.0-preview.2)** · [moi SDK](https://github.com/moi-meta/moi#installation) 0.38.0 or later in the 0.x series
+**[0.1.0-preview.3](https://github.com/moi-meta/moi-markdown/releases/tag/v0.1.0-preview.3)** · [moi SDK](https://github.com/moi-meta/moi#installation) 0.71.0 or later in the 0.x series
 
 **Targets** Windows x64, Android ARM64 and Android x86-64
+
+The [editor metadata](moi-editor.json) ships with this version. Run `moi deps .` in your project to load it in VS Code and Zed. For an older SDK, keep the [previous release](https://github.com/moi-meta/moi-markdown/releases/tag/v0.1.0-preview.2).
 
 ## Use in a project
 
 Run from the directory containing `moi.json`. The test below needs the built-in toolkit from moi 0.61.0 or later.
 
 ```sh
-moi add moi-markdown@0.1.0-preview.2
+moi add moi-markdown@0.1.0-preview.3
 ```
 
 ```scheme
