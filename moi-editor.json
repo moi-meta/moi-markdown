@@ -1,16 +1,34 @@
 {
-  "schema": 1,
+  "schema": 2,
   "libraries": {
     "moi-markdown": {
       "blocks": {
         "summary": "Split Markdown into headings, paragraphs, list items and fenced code blocks.",
         "returns": "A list of (kind text) pairs.",
-        "example": "(@ \"# Heading\")"
+        "example": "(@ \"# Heading\")",
+        "parameters": {
+          "text": {
+            "type": "string",
+            "description": "Source text."
+          }
+        },
+        "since": "0.1.0-preview.1"
       },
       "preview": {
         "summary": "Create a keyed column of styled labels from Markdown text.",
         "returns": "A column element.",
-        "example": "(@ :preview notes)"
+        "example": "(@ :preview notes)",
+        "parameters": {
+          "key": {
+            "type": "key",
+            "description": "Stable identity across renders."
+          },
+          "text": {
+            "type": "string",
+            "description": "Source text."
+          }
+        },
+        "since": "0.1.0-preview.1"
       }
     }
   }
