@@ -1,6 +1,6 @@
 # moi-markdown
 
-**0.1.0-preview.5** for moi 1.1 · [API reference](https://moi-meta.github.io/moi/v1.1.0/#moi-markdown@0.1.0-preview.5) · [Registry](https://moi-meta.github.io/moi-registry/?package=moi-markdown@0.1.0-preview.5) · [For moi 1.0.x](https://github.com/moi-meta/moi-markdown/tree/v0.1.0-preview.4)
+**0.1.0-preview.6** for moi 2.0.0-beta.1 · [API reference](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-markdown@0.1.0-preview.6) · [Registry](https://moi-meta.github.io/moi-registry/?package=moi-markdown@0.1.0-preview.6) · [For moi 1.1](https://github.com/moi-meta/moi-markdown/tree/v0.1.0-preview.5)
 
 Parse headings, paragraphs, lists and fenced code for rich text previews.
 
@@ -14,10 +14,10 @@ The [editor metadata](moi-editor.json) ships with this version. Run `moi deps .`
 
 ## Use in a project
 
-Run from the directory containing `moi.json`. The test below needs the built-in toolkit from moi 0.61.0 or later.
+Run from the directory containing `moi.json`. The test below needs the built-in toolkit from moi 2.0.0-beta.1.
 
 ```sh
-moi add moi-markdown@0.1.0-preview.5
+moi add moi-markdown@0.1.0-preview.6
 ```
 
 ```scheme
@@ -36,9 +36,9 @@ See [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi)
 
 ## Development
 
-Run `moi test --suite package-probe --source ../moi-markdown` from SDK 1.1.0 or later to exercise the [release probe](tests/probe/main.moi).
+Run `moi test --suite package-probe --source ../moi-markdown` from SDK 2.0.0-beta.1 to exercise the [release probe](tests/probe/main.moi).
 
-For the host checks, use [moi 0.61.0 or later](https://github.com/moi-meta/moi/blob/main/docs/testing.md#testing-an-app). Run `scheme --libdirs "src;../moi/scheme" --script tests/check.ss` from this repository beside a moi checkout. On Unix use a colon between directories. Build a deterministic archive with `moi publish . --output out`. The [MIT license](LICENSE) covers this package.
+For the host checks, use [moi 2.0.0-beta.1](https://github.com/moi-meta/moi/blob/v2.0.0-beta.1/docs/testing.md#testing-an-app). Run `scheme --libdirs "src;../moi/scheme" --script tests/check.ss` from this repository beside a moi checkout. On Unix use a colon between directories. Build a deterministic archive with `moi publish . --output out`. The [MIT license](LICENSE) covers this package.
 
 ## Public API
 
@@ -50,5 +50,5 @@ Select a call for its parameters, return value, examples and source. For local h
 
 | Call | Purpose |
 | --- | --- |
-| [`(markdown/blocks text)`](https://moi-meta.github.io/moi/v1.1.0/#moi-markdown@0.1.0-preview.5/blocks) | Split Markdown into headings, paragraphs, list items and fenced code blocks. |
-| [`(markdown/preview key text)`](https://moi-meta.github.io/moi/v1.1.0/#moi-markdown@0.1.0-preview.5/preview) | Create a keyed column of styled labels from Markdown text. |
+| [`(markdown/blocks text)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-markdown@0.1.0-preview.6/blocks) | Split Markdown into headings, paragraphs, list items and fenced code blocks. |
+| [`(markdown/preview key text)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-markdown@0.1.0-preview.6/preview) | Create a keyed column of styled labels from Markdown text. |
