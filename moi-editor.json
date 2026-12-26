@@ -15,7 +15,7 @@
         "since": "0.1.0-preview.1"
       },
       "preview": {
-        "summary": "Create a keyed column of styled labels from Markdown text.",
+        "summary": "Wrap headings, lists and paragraphs at the available width. Fenced code keeps explicit lines and wraps at whole graphemes.",
         "returns": "A column element.",
         "example": "(@ :preview notes)",
         "parameters": {

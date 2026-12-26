@@ -1,6 +1,7 @@
 (import
   moi
   moi/view
+  moi/layout
   (open moi/test)
   moi/test/screen
   moi-markdown:markdown)
@@ -10,6 +11,15 @@
   (expect (screen/text page 0) => "Test")
   (expect (markdown/blocks "") => '())
   (expect (markdown/blocks "- item") => '((item "item"))))
+
+(test "Paragraphs reflow and code keeps explicit line breaks"
+  (def source "A paragraph that wraps on a phone.\n\n```\nfirst\nsecond\nthird\n```")
+  (def page (screen/mount (markdown/preview :body source) 96 540))
+  (defn height [key] (layout/height (view/node-bounds (screen/node page key))))
+  (def narrow (height 0))
+  (expect (> (height 1) 48))
+  (screen/render! page (markdown/preview :body source) 560 540)
+  (expect (> narrow (height 0))))
 
 (moi/log-line "PASS package probe")
 (defevent update [model event]

@@ -1,4 +1,5 @@
-(import (chezscheme) (moi test) (prefix (moi test screen) screen/) (moi-markdown))
+(import (chezscheme) (moi test) (prefix (moi test screen) screen/) (moi-markdown)
+        (prefix (moi layout) layout/) (prefix (moi view tree) view/))
 
 (test "Markdown blocks, code and previews"
   (expect (blocks "") => '())
@@ -8,3 +9,20 @@
   (define page (screen/mount (preview 'content "# Heading\n\n- Foo") 320 180))
   (expect (screen/text page 0) => "Heading")
   (preview 'empty ""))
+
+(test "Wrapped previews grow and preserve code, identity and accessible content"
+  (define note "A note with several words that need more than one line")
+  (define code "  a\n\n  b")
+  (define body (preview 'content (string-append note "\n\n```\n" code "\n```\n- last")))
+  (define page (screen/mount body 110 640))
+  (define (box k) (view/node-bounds (screen/node page k)))
+  (define height (layout/height (box 0)))
+  (define id (view/node-id (screen/node page 0)))
+  (expect (screen/accessible-name page 0) => note)
+  (expect (screen/text page 1) => code)
+  (expect (>= (layout/height (box 1)) 50))
+  (expect (>= (layout/y (box 2)) (+ (layout/y (box 1)) (layout/height (box 1)))))
+  (screen/render! page body 720 640)
+  (expect (> height (layout/height (box 0))))
+  (expect (= id (view/node-id (screen/node page 0))))
+  (screen/mount (preview 'empty "# \n\n```\n\n```") 240 240))

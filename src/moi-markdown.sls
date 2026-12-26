@@ -37,6 +37,9 @@
     (define parts (blocks text))
     (define (view entry index)
       (let ([kind (car entry)] [s (cadr entry)])
-        (u:type-style (case kind [(heading) 'title] [(code) 'caption] [else 'body])
-          (u:label index (if (eq? kind 'item) (string-append "• " s) s)))))
+        (u:paragraph (if (eq? kind 'code) 'grapheme 'word)
+          (u:type-style (case kind [(heading) 'title] [(code) 'caption] [else 'body])
+            (u:label index (cond [(eq? kind 'item) (string-append "• " s)]
+                                 [(string=? s "") " "]
+                                 [else s]))))))
     (apply u:column key 6 'start (map view parts (iota (length parts))))))
